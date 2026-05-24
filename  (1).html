@@ -1,0 +1,146 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+  <title>Hello Kitty 💗</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card">
+
+      <div class="kitty">🎀</div>
+
+      <h1>Hello Kitty World</h1>
+
+      <p id="text"></p>
+
+      <button onclick="startTyping()">Tap to open 💌</button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html><style>*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #ffd6e0, #ffb6c1);
+}
+
+.container{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.card{
+  width:100%;
+  max-width:600px;
+  background:white;
+  border-radius:25px;
+  padding:40px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.8); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+.kitty{
+  font-size:50px;
+  margin-bottom:10px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+h1{
+  color:#ff4d6d;
+  margin-bottom:15px;
+  font-size:26px;
+}
+
+p{
+  font-size:15px;
+  color:#333;
+  min-height:120px;
+  line-height:1.7;
+  white-space:pre-line;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:50px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#ff7a93;
+}</style><script>const message =
+`hi love 🎀
+
+i just want to greet you a happy birthday.
+
+thank you for being part of my life, and for all the moments we shared.
+
+i may not always be perfect, but I'm really grateful for you.
+
+i hope your birthday brings you peace, happiness, and everything you've been wishing for.
+
+and I just want you to know…
+i'm proud of you, and i care about you a lot 💗
+anyways advance 9th monthsary iloveyouuuu
+soooooo muchhhhh`;
+
+let i = 0;
+
+function startTyping(){
+
+  const text = document.getElementById("text");
+  text.innerHTML = "";
+  i = 0;
+
+  const typing = setInterval(()=>{
+
+    text.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+
+    i++;
+
+    if(i >= message.length){
+      clearInterval(typing);
+    }
+
+  }, 28);
+}</script>
